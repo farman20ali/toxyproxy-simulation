@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  simple-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: simple_proxy
+    ports:
+      - "8090:8090"
+    environment:
+      - EXTERNAL_API_BASE=${EXTERNAL_API_BASE:-https://api.example.com}
+    networks:
+      - chaos_network
+    restart: unless-stopped
+
+networks:
+  chaos_network:
+    external: true

@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  toxiproxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chaos_toxiproxy
+    ports:
+      - "8474:8474"  # Toxiproxy API
+      - "8666:8666"  # Proxy for Postgres
+      - "8091:8091"  # Proxy for Simple Proxy
+    networks:
+      - chaos_network
+    restart: unless-stopped
+
+networks:
+  chaos_network:
+    external: true
